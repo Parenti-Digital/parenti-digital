@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import PageHeader from "@/components/site/PageHeader";
 import CtaBand from "@/components/site/CtaBand";
+import OwnerBio from "@/components/about/OwnerBio";
 import { Image } from "@/components/ui/image";
 import { BRAND, serviceGroups } from "@/lib/services-data";
 
@@ -114,6 +115,8 @@ function AboutPage() {
             </div>
           </div>
         </section>
+
+        <OwnerBio />
 
         <section className="border-t border-border py-14 lg:py-20">
           <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">
