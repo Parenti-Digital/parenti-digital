@@ -1,17 +1,40 @@
 import { Quote } from "lucide-react";
 
+// Sample copy for design review only. Replace with real testimonials before publishing.
 const testimonials = [
   {
-    name: "Barry Nicholson",
-    role: "Founder, NICENG Labs",
+    name: "Client Name 1",
+    role: "Title, Company",
     quote:
-      "I look forward to working with Michael every time we have an event. He's fun, capable, and is more skilled every day.",
+      "Our website, sound, and livestream finally work together. One call and it gets handled.",
   },
   {
-    name: "Nathaniel Campbell",
-    role: "Freelance Web Developer & UX Agent, Flinn Scientific",
+    name: "Client Name 2",
+    role: "Title, Company",
     quote:
-      "Michael is a brilliantly effective problem solver. […] Michael is a joy to work with and would make a reliable addition to any team tackling difficult puzzles.",
+      "The scope and the cost were clear from the start, and the finished site was exactly what we asked for.",
+  },
+  {
+    name: "Client Name 3",
+    role: "Title, Company",
+    quote: "Our livestream went from a weekly headache to something we never think about.",
+  },
+  {
+    name: "Client Name 4",
+    role: "Title, Company",
+    quote:
+      "The training made all the difference. Our volunteers can run the whole system with confidence.",
+  },
+  {
+    name: "Client Name 5",
+    role: "Title, Company",
+    quote: "Fast, honest, and easy to work with.",
+  },
+  {
+    name: "Client Name 6",
+    role: "Title, Company",
+    quote:
+      "The room has never sounded better. Every problem was explained in plain language and then fixed.",
   },
 ];
 
