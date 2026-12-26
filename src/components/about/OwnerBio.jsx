@@ -28,12 +28,12 @@ export default function OwnerBio() {
             and networks that keep it all running.
           </p>
           <p>
-            On the production side, he spent four years as a church media manager, designing,
-            building, and maintaining systems for sound, video, multi-screen presentation, and
-            livestreaming. He works with digital and analog consoles, DSP processors, IP cameras,
-            ProPresenter, and OBS Studio. He has also supported livestreams across 30 simultaneous
-            competition rooms at Church of the Nazarene Bible Quizzing events, managing virtual
-            machine clusters and developing automation to recover streams when they fail.
+            On the production side, he designs, builds, and maintains systems for sound, video,
+            multi-screen presentation, and livestreaming. He works with digital and analog
+            consoles, DSP processors, IP cameras, ProPresenter, and OBS Studio. His streaming
+            experience ranges from single-room setups to large events with dozens of simultaneous
+            streams, including the virtual servers, monitoring, and automated recovery that keep
+            them online.
           </p>
           <p>
             On the software side, he builds full-stack websites and applications with React,
