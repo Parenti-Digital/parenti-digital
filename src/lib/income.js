@@ -17,6 +17,15 @@ export async function incomeSummary(year) {
   return { total: rows[0]?.sum_amount ?? 0, count: rows[0]?.count ?? 0 };
 }
 
+export async function incomeSources(year) {
+  const { rows } = await base44.entities.IncomeEntry.aggregate({
+    query: yearQuery(year),
+    groupBy: "client",
+    sum: ["amount"],
+  });
+  return rows.sort((a, b) => b.sum_amount - a.sum_amount);
+}
+
 const cell = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
 
 export async function downloadIncome(year) {

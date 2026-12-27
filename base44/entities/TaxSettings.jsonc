@@ -1,0 +1,50 @@
+{
+  "name": "TaxSettings",
+  "type": "object",
+  "properties": {
+    "year": {
+      "type": "number",
+      "title": "Tax year"
+    },
+    "expenses": {
+      "type": "number",
+      "title": "Deductible business expenses",
+      "default": 0
+    },
+    "federal_rate": {
+      "type": "number",
+      "title": "Federal income tax rate (%)",
+      "default": 22
+    },
+    "state_rate": {
+      "type": "number",
+      "title": "State income tax rate (%)",
+      "default": 4.95
+    }
+  },
+  "required": [
+    "year"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

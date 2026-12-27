@@ -6,8 +6,10 @@ import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import IncomeForm from "@/components/admin/IncomeForm";
+import IncomeSources from "@/components/admin/IncomeSources";
 import IncomeTable from "@/components/admin/IncomeTable";
 import ListState from "@/components/admin/ListState";
+import TaxEstimate from "@/components/admin/TaxEstimate";
 import { money, today } from "@/lib/billing";
 import { downloadIncome, incomePage, incomeSummary } from "@/lib/income";
 
@@ -76,6 +78,12 @@ function IncomePage() {
       <p className="font-display text-4xl font-extrabold">
         {summary.data ? money(summary.data.total) : summary.isError ? "Unavailable" : "..."}
       </p>
+      {summary.data ? (
+        <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:items-start">
+          <IncomeSources year={year} total={summary.data.total} />
+          <TaxEstimate year={year} income={summary.data.total} />
+        </div>
+      ) : null}
       <ListState
         query={query}
         empty={entries.length === 0 ? `No income recorded for ${year}. Paid invoices are added automatically.` : null}
