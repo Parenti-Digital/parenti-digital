@@ -85,7 +85,7 @@ export default function SiteFooter() {
               to="/login"
               className="font-mono text-[12px] uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-primary"
             >
-              Owner login
+              Portal login
             </Link>
           </div>
         </div>
