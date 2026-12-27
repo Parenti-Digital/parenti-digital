@@ -23,7 +23,7 @@ export const Route = createFileRoute("/api/notify-service-request")({
             organization: organization || "",
             service: service || "",
             message: message || "",
-            admin_url: "https://parentidigital.msparenti.com/admin",
+            admin_url: "https://parentidigital.com/admin",
           },
         });
 
