@@ -21,7 +21,7 @@ export default function ExpenseTotals({ year }) {
       <div className="grid gap-px border border-border bg-border sm:grid-cols-3">
         <StatCard label={`Income in ${year}`} value={income.data ? money(income.data.total) : "..."} />
         <StatCard label={`Expenses in ${year}`} value={categories.data ? money(spent) : "..."} />
-        <StatCard label="Profit before taxes" value={ready ? money(income.data.total - spent) : "..."} />
+        <StatCard label="Profit after expenses" value={ready ? money(income.data.total - spent) : "..."} detail="Before taxes" />
       </div>
       {categories.data?.length ? (
         <dl className="mt-6 grid gap-x-10 gap-y-2 text-sm sm:grid-cols-2">
