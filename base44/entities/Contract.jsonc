@@ -1,0 +1,124 @@
+{
+  "name": "Contract",
+  "type": "object",
+  "properties": {
+    "number": {
+      "type": "string",
+      "title": "Number"
+    },
+    "title": {
+      "type": "string",
+      "title": "Title"
+    },
+    "client_name": {
+      "type": "string",
+      "title": "Client name"
+    },
+    "client_email": {
+      "type": "string",
+      "title": "Client email"
+    },
+    "organization": {
+      "type": "string",
+      "title": "Organization"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Contract date"
+    },
+    "sections": {
+      "type": "array",
+      "title": "Sections",
+      "items": {
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "draft",
+        "sent",
+        "signed"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green"
+      ],
+      "default": "draft"
+    },
+    "version": {
+      "type": "string",
+      "title": "Terms version"
+    },
+    "sign_token": {
+      "type": "string",
+      "title": "Signing link token"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Last emailed"
+    },
+    "owner_name": {
+      "type": "string",
+      "title": "Signed for Parenti Digital by"
+    },
+    "owner_signed_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Parenti Digital signed at"
+    },
+    "signed_name": {
+      "type": "string",
+      "title": "Client signature"
+    },
+    "signed_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Client signed at"
+    }
+  },
+  "required": [
+    "number",
+    "title",
+    "client_name",
+    "client_email",
+    "issue_date",
+    "sections",
+    "version",
+    "sign_token"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
