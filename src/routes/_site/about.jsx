@@ -4,19 +4,22 @@ import PageHeader from "@/components/site/PageHeader";
 import CtaBand from "@/components/site/CtaBand";
 import OwnerBio from "@/components/about/OwnerBio";
 import { Image } from "@/components/ui/image";
+import { breadcrumbSchema, ownerSchema, pageHead, pageSchema } from "@/lib/seo";
 import { BRAND, serviceGroups } from "@/lib/services-data";
 
 export const Route = createFileRoute("/_site/about")({
-  head: () => ({
-    meta: [
-    { title: "About — Parenti Digital" },
-    {
-      name: "description",
-      content:
-      "Parenti Digital is owned and operated by Michael Parenti, building websites, livestreams, and sound systems for organizations that need them to work every week."
-    }]
-
-  }),
+  head: () =>
+    pageHead({
+      title: "About Michael Parenti, Audio & Web Engineer | Parenti Digital",
+      description:
+        "Meet Michael Parenti, the audio, systems, and software engineer behind Parenti Digital, building websites, livestreams, and sound systems that work every week.",
+      path: "/about",
+      schema: [
+        pageSchema("AboutPage", "About Parenti Digital", "/about"),
+        ownerSchema,
+        breadcrumbSchema("About", "/about"),
+      ],
+    }),
   component: AboutPage
 });
 

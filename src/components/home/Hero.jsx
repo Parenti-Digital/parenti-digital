@@ -80,6 +80,8 @@ export default function Hero() {
               alt="Macro view of a mixing console fader lit by red LEDs"
               className="absolute inset-0 h-full w-full object-cover"
               fittingType="fill"
+              loading="eager"
+              fetchPriority="high"
             />
             <div
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent"

@@ -2,19 +2,21 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Phone } from "lucide-react";
 import PageHeader from "@/components/site/PageHeader";
 import RequestForm from "@/components/contact/RequestForm";
+import { breadcrumbSchema, pageHead, pageSchema } from "@/lib/seo";
 import { BRAND, serviceGroups } from "@/lib/services-data";
 
 export const Route = createFileRoute("/_site/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact & Request Services — Parenti Digital" },
-      {
-        name: "description",
-        content:
-          "Request a quote for a website, livestream setup, sound system work, training, or consulting. Direct contact with Michael Parenti by form, phone, or email.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Request a Quote: Web, Livestream & Audio | Parenti Digital",
+      description:
+        "Request a quote for a website, livestream setup, sound system work, training, or consulting. Contact Michael Parenti directly by form, phone, or email.",
+      path: "/contact",
+      schema: [
+        pageSchema("ContactPage", "Contact Parenti Digital", "/contact"),
+        breadcrumbSchema("Contact", "/contact"),
+      ],
+    }),
   component: ContactPage,
 });
 

@@ -7,7 +7,7 @@ export default function OwnerBio() {
     <section className="grid gap-10 border-t border-border py-14 lg:grid-cols-[0.75fr_1.25fr] lg:items-start lg:gap-16 lg:py-20">
       <div className="relative aspect-square overflow-hidden border border-border">
         <Image
-          src="https://base44.app/api/apps/6b024dc75191b06f08c1b92c/files/mp/public/6b024dc75191b06f08c1b92c/0e0f403e78433d43db2bdb705764d5c5_michael-parenti.png"
+          src="https://media.base44.com/images/public/6b024dc75191b06f08c1b92c/0e0f403e78433d43db2bdb705764d5c5_michael-parenti.png"
           alt="Portrait of Michael Parenti, owner and CEO of Parenti Digital"
           className="absolute inset-0 h-full w-full object-cover"
           fittingType="fill" />

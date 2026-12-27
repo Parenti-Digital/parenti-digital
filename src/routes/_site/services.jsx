@@ -2,19 +2,18 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import PageHeader from "@/components/site/PageHeader";
 import ServicesSearch from "@/components/services/ServicesSearch";
 import CtaBand from "@/components/site/CtaBand";
+import { breadcrumbSchema, pageHead, servicesSchema } from "@/lib/seo";
 import { serviceGroups } from "@/lib/services-data";
 
 export const Route = createFileRoute("/_site/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — Parenti Digital" },
-      {
-        name: "description",
-        content:
-          "Websites, domains and professional email, maintenance, livestream and broadcast systems, audio engineering, sound system tuning, team training, multimedia consulting, and content production.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Services & Pricing: Web, Livestream, Audio | Parenti Digital",
+      description:
+        "Fixed-price websites, domains, email, and maintenance, plus quoted livestream systems, sound system design and tuning, team training, and video production.",
+      path: "/services",
+      schema: [breadcrumbSchema("Services", "/services"), ...servicesSchema],
+    }),
   component: ServicesPage,
 });
 

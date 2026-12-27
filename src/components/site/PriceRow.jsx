@@ -2,9 +2,9 @@ export default function PriceRow({ item }) {
   return (
     <div className="grid gap-3 border-b border-border/70 py-6 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-10">
       <div>
-        <h4 className="font-display text-base font-bold tracking-[-0.01em] text-foreground">
+        <h3 className="font-display text-base font-bold tracking-[-0.01em] text-foreground">
           {item.name}
-        </h4>
+        </h3>
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
           {item.description}
         </p>

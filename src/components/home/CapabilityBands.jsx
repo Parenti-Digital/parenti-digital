@@ -4,7 +4,7 @@ import { Image } from "@/components/ui/image";
 
 const bands = [
   {
-    id: "web",
+    id: "websites",
     kicker: "Websites & digital",
     title: "Sites built to load fast and sell your work.",
     copy: "A website should be the clearest thing your organization owns: fast, readable on any device, and easy to update once the build is done. Fixed prices mean you know the cost before we start, and the result is documented so your team can keep it running.",
