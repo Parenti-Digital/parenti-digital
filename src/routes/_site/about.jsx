@@ -46,7 +46,7 @@ function AboutPage() {
         index="About"
         kicker="The company"
         title="One operator across the whole signal chain."
-        description="Parenti Digital is a digital and media company owned and operated by Michael Parenti. It exists because most organizations do not need five vendors who never talk to each other. They need one person who can build the website, wire the room, run the stream, and teach the team to keep it running." />
+        description="Parenti Digital is a comprehensive media solutions company providing web development, social media strategy, professional audio engineering, and multimedia streaming integration for businesses, churches, and creators. It exists because most organizations do not need five vendors who never talk to each other. They need one person who can build the website, wire the room, run the stream, and teach the team to keep it running." />
       
 
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
