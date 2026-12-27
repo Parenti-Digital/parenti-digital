@@ -16,7 +16,7 @@ export default function AdminHeader() {
   return (
     <header className="border-b border-border">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5">
-        <p className="mono-label text-primary">Owner console</p>
+        <p className="mono-label text-primary">Owner portal</p>
         <div className="flex items-center gap-3">
           <Link to="/" className={actionClass}>
             View site
