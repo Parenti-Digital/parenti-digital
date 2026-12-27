@@ -1,6 +1,9 @@
+import FullTerms from "@/components/contract/FullTerms";
 import { formatDate } from "@/lib/billing";
+import { splitSections } from "@/lib/contract-terms";
 
 export default function ContractTerms({ contract }) {
+  const { key, full } = splitSections(contract.sections);
   const client = [contract.client_name, contract.organization].filter(Boolean).join(", ");
   return (
     <>
@@ -14,7 +17,7 @@ export default function ContractTerms({ contract }) {
         Between Parenti Digital LLC ("Parenti Digital") and {client} ("Client").
       </p>
       <ol className="mt-8 space-y-7">
-        {contract.sections.map((section, index) => (
+        {key.map((section, index) => (
           <li key={index}>
             <h2 className="text-lg font-bold">
               {index + 1}. {section.heading}
@@ -25,6 +28,7 @@ export default function ContractTerms({ contract }) {
           </li>
         ))}
       </ol>
+      {full.length ? <FullTerms sections={full} offset={key.length} /> : null}
     </>
   );
 }

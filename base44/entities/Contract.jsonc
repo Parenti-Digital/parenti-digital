@@ -58,6 +58,9 @@
           },
           "body": {
             "type": "string"
+          },
+          "detail": {
+            "type": "boolean"
           }
         }
       }

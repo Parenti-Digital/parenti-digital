@@ -50,7 +50,12 @@ function ContractPage() {
               </Button>
             </div>
           ) : (
-            <SignForm token={token} version={contract.version} onDone={() => router.invalidate()} />
+            <SignForm
+              token={token}
+              version={contract.version}
+              hasFullTerms={contract.sections.some((section) => section.detail)}
+              onDone={() => router.invalidate()}
+            />
           )}
         </>
       )}

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { signContract } from "@/lib/contract-fns";
 import { BRAND } from "@/lib/services-data";
 
-export default function SignForm({ token, version, onDone }) {
+export default function SignForm({ token, version, hasFullTerms, onDone }) {
   const sign = useServerFn(signContract);
   const [name, setName] = useState("");
   const [agreed, setAgreed] = useState(false);
@@ -53,8 +53,8 @@ export default function SignForm({ token, version, onDone }) {
           className="mt-1 h-5 w-5 shrink-0 accent-primary"
         />
         <span>
-          I have read this contract, I agree to its terms, and I agree that typing my name is my
-          electronic signature.
+          I have read this contract{hasFullTerms ? ", including the full terms and limits on liability" : ""}, I
+          agree to its terms, and I agree that typing my name is my electronic signature.
         </span>
       </label>
       <Button type="submit" disabled={signing} className="mt-6 h-12 w-full text-base font-bold">

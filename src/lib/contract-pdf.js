@@ -1,4 +1,5 @@
 import { formatDate } from "@/lib/billing";
+import { splitSections } from "@/lib/contract-terms";
 import { formatSigned } from "@/lib/contracts";
 import { BRAND } from "@/lib/services-data";
 
@@ -40,7 +41,13 @@ export async function buildContractPdf(contract) {
   const client = [contract.client_name, contract.organization].filter(Boolean).join(", ");
   write(`Between Parenti Digital LLC ("Parenti Digital") and ${client} ("Client").`);
 
-  contract.sections.forEach((section, index) => {
+  const { key, all } = splitSections(contract.sections);
+  all.forEach((section, index) => {
+    if (section.detail && index === key.length) {
+      y += 20;
+      ensureSpace(90);
+      write("Full terms", { size: 15, bold: true, leading: 20 });
+    }
     y += 12;
     ensureSpace(50);
     write(`${index + 1}. ${section.heading}`, { size: 12, bold: true, leading: 18 });

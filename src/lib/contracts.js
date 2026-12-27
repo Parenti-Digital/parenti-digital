@@ -1,42 +1,7 @@
 import { base44 } from "@/api/base44Client";
 import { money } from "@/lib/billing";
 import { clientDetails } from "@/lib/clients";
-
-// Text in [brackets] is for the owner to fill in before sending.
-export const starterSections = [
-  {
-    heading: "Services",
-    body: "Parenti Digital will provide the following services: [describe the work and what will be delivered].",
-  },
-  {
-    heading: "Timeline",
-    body: "Work begins on [start date] and is expected to finish by [end date]. Delays in receiving content, access or approvals from the Client may move these dates.",
-  },
-  {
-    heading: "Payment",
-    body: "The total price is [amount]. [Deposit amount] is due before work begins, and the balance is due when the work is complete.",
-  },
-  {
-    heading: "Changes",
-    body: "Work outside the services described above will be quoted separately and begins only after the Client approves it in writing.",
-  },
-  {
-    heading: "Client responsibilities",
-    body: "The Client will provide the content, account access and approvals needed to complete the work, and confirms it has the right to use any material it supplies.",
-  },
-  {
-    heading: "Ownership",
-    body: "Once paid in full, the Client owns the final deliverables. Third-party software, fonts and media remain subject to their own licenses.",
-  },
-  {
-    heading: "Cancellation",
-    body: "Either party may cancel with [number] days' written notice. The Client will pay for work completed up to the cancellation date.",
-  },
-  {
-    heading: "Governing law",
-    body: "This contract is governed by the laws of the State of [state].",
-  },
-];
+import { includedBody, paymentBody, starterSections } from "@/lib/contract-terms";
 
 // A new contract filled in from a quote: same client, the quoted work as the services, the quoted price.
 export function contractFromQuote(quote) {
@@ -44,13 +9,8 @@ export function contractFromQuote(quote) {
     .map((item) => `- ${item.description}${item.quantity === 1 ? "" : ` (quantity ${item.quantity})`}`)
     .join("\n");
   const bodies = {
-    Services: [
-      `Parenti Digital will provide the following services, as described in quote ${quote.number}:\n${work}`,
-      quote.notes,
-    ]
-      .filter(Boolean)
-      .join("\n\n"),
-    Payment: `The total price is ${money(quote.total)}. [Deposit amount] is due before work begins, and the balance is due when the work is complete.`,
+    "What's included": includedBody(work, quote.notes),
+    Payment: paymentBody(money(quote.total)),
   };
   return {
     ...clientDetails(quote),
@@ -64,8 +24,9 @@ export function contractFromQuote(quote) {
   };
 }
 
-export const hasBlanks = (contract) =>
-  contract.sections.some((section) => /\[[^\]]+\]/.test(`${section.heading} ${section.body}`));
+export const sectionHasBlanks = (section) => /\[[^\]]+\]/.test(`${section.heading} ${section.body}`);
+
+export const hasBlanks = (contract) => contract.sections.some(sectionHasBlanks);
 
 export const formatSigned = (value) =>
   `${new Date(value)

@@ -6,7 +6,8 @@ import Field, { inputClass } from "@/components/admin/Field";
 import FormDialog from "@/components/admin/FormDialog";
 import { today } from "@/lib/billing";
 import { clientDetails, linkClient } from "@/lib/clients";
-import { saveContract, saveContractFromQuote, starterSections } from "@/lib/contracts";
+import { starterSections } from "@/lib/contract-terms";
+import { saveContract, saveContractFromQuote } from "@/lib/contracts";
 
 // `contract` is a saved record, a new one filled in from a quote, or {} for a blank one.
 export default function ContractForm({ contract, onClose, onSaved }) {
