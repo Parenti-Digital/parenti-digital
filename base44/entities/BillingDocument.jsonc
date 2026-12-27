@@ -18,6 +18,10 @@
       "type": "string",
       "title": "Number"
     },
+    "client_id": {
+      "type": "string",
+      "title": "Client ID"
+    },
     "client_name": {
       "type": "string",
       "title": "Client name"
@@ -29,6 +33,14 @@
     "organization": {
       "type": "string",
       "title": "Organization"
+    },
+    "project_id": {
+      "type": "string",
+      "title": "Project ID"
+    },
+    "contract_id": {
+      "type": "string",
+      "title": "Contract ID"
     },
     "issue_date": {
       "type": "string",
@@ -102,6 +114,27 @@
     "paid_checkout_id": {
       "type": "string",
       "title": "Paid online checkout ID"
+    },
+    "recurring_key": {
+      "type": "string",
+      "title": "Recurring invoice period"
+    },
+    "auto_send": {
+      "type": "boolean",
+      "title": "Waiting to be emailed automatically"
+    },
+    "reminder_count": {
+      "type": "integer",
+      "title": "Reminders sent"
+    },
+    "last_reminder_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Last reminder"
+    },
+    "reminders_off": {
+      "type": "boolean",
+      "title": "Reminders turned off"
     }
   },
   "required": [

@@ -10,6 +10,7 @@ import IncomeSources from "@/components/admin/IncomeSources";
 import IncomeTable from "@/components/admin/IncomeTable";
 import ListState from "@/components/admin/ListState";
 import TaxEstimate from "@/components/admin/TaxEstimate";
+import YearSelect from "@/components/admin/YearSelect";
 import { money, today } from "@/lib/billing";
 import { downloadIncome, incomePage, incomeSummary } from "@/lib/income";
 
@@ -20,8 +21,7 @@ export const Route = createFileRoute("/_authed/admin/income")({
 
 function IncomePage() {
   const queryClient = useQueryClient();
-  const currentYear = Number(today().slice(0, 4));
-  const [year, setYear] = useState(currentYear);
+  const [year, setYear] = useState(Number(today().slice(0, 4)));
   const [editing, setEditing] = useState(null);
   const summary = useQuery({
     queryKey: ["income", "summary", year],
@@ -51,18 +51,7 @@ function IncomePage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <h1 className="font-display text-2xl font-extrabold tracking-[-0.02em]">Income</h1>
-          <select
-            aria-label="Year"
-            value={year}
-            onChange={(event) => setYear(Number(event.target.value))}
-            className="h-[40px] border border-border bg-background px-3 text-sm focus:border-primary focus:outline-none"
-          >
-            {Array.from({ length: 7 }, (_, i) => currentYear - i).map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          <YearSelect value={year} onChange={setYear} />
         </div>
         <div className="flex gap-3">
           <Button className="font-bold" onClick={() => setEditing({})}>

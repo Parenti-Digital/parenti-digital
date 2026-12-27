@@ -1,0 +1,45 @@
+{
+  "description": "Every morning at 8 AM Central, creates and emails recurring invoices that are due and reminds clients about overdue ones.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 8 * * *",
+      "one_time_date": null,
+      "timezone": "America/Chicago",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "name": "Daily Invoices and Reminders",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "daily_invoices_and_reminders",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "run_billing": {
+          "call": "invoke_server_route",
+          "with": {
+            "path": "/api/daily-billing",
+            "body": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Send invoices and reminders",
+            "description": "Recurring and overdue"
+          }
+        }
+      }
+    ]
+  }
+}

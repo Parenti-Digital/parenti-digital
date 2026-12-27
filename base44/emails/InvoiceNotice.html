@@ -1,0 +1,62 @@
+<mjml>
+  <mj-head>
+    <mj-title>{{subject_line}}</mj-title>
+    <mj-preview>Invoice {{number}} for {{total}}, due {{due_date}}.</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Inter, Helvetica, Arial, sans-serif" />
+      <mj-section background-color="#070708" padding="0 36px" />
+      <mj-column padding="0" />
+      <mj-text color="#f5f5f5" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#ff1a1a" color="#0a0a0a" border-radius="0px" font-size="15px" font-weight="700" inner-padding="14px 28px" padding="0" align="left" />
+      <mj-class name="h" font-family="'Inter Tight', Arial, sans-serif" font-weight="800" />
+      <mj-class name="label" font-size="12px" letter-spacing="2px" text-transform="uppercase" font-weight="700" />
+      <mj-class name="value" align="right" font-family="'Courier New', Courier, monospace" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#070708" width="600px">
+    <mj-section background-color="#ff1a1a" padding="24px 36px">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6b024dc75191b06f08c1b92c/b47251466_logo.png" alt="Parenti Digital" width="40px" align="center" padding="0 0 12px" />
+        <mj-text align="center" font-size="12px" letter-spacing="4px" font-weight="700" text-transform="uppercase" color="#0a0a0a">Parenti Digital</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="40px 36px 8px">
+      <mj-column>
+        <mj-text mj-class="h" font-size="30px" line-height="1.2" padding="0 0 10px">{{headline}}</mj-text>
+        <mj-text color="#ff1a1a">{{subheadline}}</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="24px 36px 0">
+      <mj-group background-color="#1b0909">
+        <mj-column padding="16px 20px 12px"><mj-text mj-class="label" color="#ff1a1a">Invoice</mj-text></mj-column>
+        <mj-column padding="16px 20px 12px"><mj-text mj-class="value" font-size="14px">{{number}}</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section padding="0 36px">
+      <mj-group background-color="#1b0909">
+        <mj-column padding="12px 20px"><mj-text>Due date</mj-text></mj-column>
+        <mj-column padding="12px 20px"><mj-text mj-class="value" font-size="14px">{{due_date}}</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section padding="0 36px 28px">
+      <mj-group background-color="#1b0909">
+        <mj-column border-top="1px solid #470c0d" padding="14px 20px 18px"><mj-text mj-class="label">Total</mj-text></mj-column>
+        <mj-column border-top="1px solid #470c0d" padding="12px 20px 16px"><mj-text mj-class="value" font-size="20px" font-weight="700">{{total}}</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section padding="0 36px 28px">
+      <mj-column>
+        <mj-text><div style="white-space:pre-line">{{items}}</div></mj-text>
+        <mj-text padding="16px 0 0"><div style="white-space:pre-line">{{notes}}</div></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="0 36px 40px">
+      <mj-column><mj-button href="{{action_link}}">{{action_label}}</mj-button></mj-column>
+    </mj-section>
+    <mj-section background-color="#ff1a1a" padding="24px 36px">
+      <mj-column>
+        <mj-text align="center" font-size="12px" color="#0a0a0a">Parenti Digital. Questions? Write to {{contact_email}}.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

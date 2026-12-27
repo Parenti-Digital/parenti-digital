@@ -7,12 +7,12 @@ import { money } from "@/lib/billing";
 import { estimateTaxes, saveTaxSettings } from "@/lib/taxes";
 
 const fields = [
-  { key: "expenses", label: "Business expenses ($)", step: "0.01" },
+  { key: "expenses", label: "Other expenses ($)", step: "0.01" },
   { key: "federal_rate", label: "Federal rate (%)", step: "0.01", max: 100 },
   { key: "state_rate", label: "State rate (%)", step: "0.01", max: 100 },
 ];
 
-export default function TaxEstimateCard({ settings, income }) {
+export default function TaxEstimateCard({ settings, income, loggedExpenses }) {
   const queryClient = useQueryClient();
   const [form, setForm] = useState({
     expenses: settings.expenses ?? 0,
@@ -22,7 +22,12 @@ export default function TaxEstimateCard({ settings, income }) {
   const values = Object.fromEntries(
     Object.entries(form).map(([key, value]) => [key, Number(value)]),
   );
-  const estimate = estimateTaxes({ year: settings.year, income, ...values });
+  const estimate = estimateTaxes({
+    year: settings.year,
+    income,
+    ...values,
+    expenses: loggedExpenses + values.expenses,
+  });
   const save = useMutation({
     mutationFn: () => saveTaxSettings(settings, values),
     onSuccess: () => {
@@ -32,6 +37,7 @@ export default function TaxEstimateCard({ settings, income }) {
     onError: () => toast.error("Could not save the tax settings."),
   });
   const lines = [
+    ["Expenses from the Expenses page", loggedExpenses],
     ["Profit after expenses", estimate.profit],
     ["Self-employment tax", estimate.selfEmployment],
     ["Federal income tax", estimate.federal],
@@ -74,8 +80,8 @@ export default function TaxEstimateCard({ settings, income }) {
         </Button>
       </form>
       <p className="mt-4 text-sm text-muted-foreground">
-        A planning estimate for an LLC taxed as a sole proprietorship. It leaves out other household
-        income, credits and most deductions. Confirm the amount with a tax professional.
+        A planning estimate for an LLC taxed as a sole proprietorship. Expenses count in full, though
+        some, like meals, are only partly deductible. It leaves out other household income, credits and most deductions. Confirm the amount with a tax professional.
       </p>
     </>
   );

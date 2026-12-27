@@ -3,11 +3,16 @@ import { LogOut } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
 const tabs = [
-  { to: "/admin", label: "Requests", exact: true },
+  { to: "/admin", label: "Dashboard", exact: true },
+  { to: "/admin/requests", label: "Requests" },
+  { to: "/admin/clients", label: "Clients" },
   { to: "/admin/billing", label: "Quotes & invoices" },
   { to: "/admin/contracts", label: "Contracts" },
+  { to: "/admin/projects", label: "Projects" },
+  { to: "/admin/recurring", label: "Recurring" },
   { to: "/admin/payments", label: "Payments" },
   { to: "/admin/income", label: "Income" },
+  { to: "/admin/expenses", label: "Expenses" },
   { to: "/admin/users", label: "Users" },
 ];
 

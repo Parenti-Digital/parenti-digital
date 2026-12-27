@@ -1,0 +1,127 @@
+{
+  "name": "RecurringInvoice",
+  "type": "object",
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "title": "Client ID"
+    },
+    "client_name": {
+      "type": "string",
+      "title": "Client name"
+    },
+    "client_email": {
+      "type": "string",
+      "title": "Client email"
+    },
+    "organization": {
+      "type": "string",
+      "title": "Organization"
+    },
+    "items": {
+      "type": "array",
+      "title": "Line items",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total": {
+      "type": "number",
+      "title": "Total"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    },
+    "frequency": {
+      "type": "string",
+      "title": "Repeats",
+      "enum": [
+        "monthly",
+        "quarterly",
+        "yearly"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink"
+      ],
+      "default": "monthly"
+    },
+    "anchor_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Schedule starts from"
+    },
+    "next_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Next invoice date"
+    },
+    "due_days": {
+      "type": "integer",
+      "title": "Days to pay",
+      "default": 14
+    },
+    "auto_send": {
+      "type": "boolean",
+      "title": "Email automatically",
+      "default": true
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "active",
+        "paused"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "client_name",
+    "client_email",
+    "items",
+    "total",
+    "frequency",
+    "anchor_date",
+    "next_date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

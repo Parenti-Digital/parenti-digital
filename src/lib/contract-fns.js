@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { setResponseStatus } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
+import { createProjectFromContract } from "@/lib/projects";
 import { BRAND } from "@/lib/services-data";
 
 const SITE_URL = "https://parentidigital.com";
@@ -127,6 +128,11 @@ export const signContract = createServerFn({ method: "POST" })
       { $set: { status: "signed", signed_name: data.name, signed_at: new Date().toISOString() } },
     );
     if (result.updated !== 1) return { signed: false };
+
+    // The signature is already saved. If this fails, the portal still offers "Create project".
+    await createProjectFromContract(admin, contract).catch((error) =>
+      console.error("Project not created for signed contract", error),
+    );
 
     const notices = await Promise.allSettled([
       sendNotice(admin, contract, contract.client_email, {

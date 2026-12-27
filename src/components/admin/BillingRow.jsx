@@ -1,10 +1,12 @@
+import { Link } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import ConfirmDelete from "@/components/admin/ConfirmDelete";
 import CopyPaymentLink from "@/components/admin/CopyPaymentLink";
-import { formatDate, markInvoiceUnpaid, money } from "@/lib/billing";
+import OverdueNotice from "@/components/admin/OverdueNotice";
+import { daysOverdue, formatDate, markInvoiceUnpaid, money } from "@/lib/billing";
 import { buildBillingPdf } from "@/lib/billing-pdf";
 
 const statusOptions = {
@@ -39,6 +41,7 @@ export default function BillingRow({ doc, onAction, onChanged }) {
         </div>
         <p className="font-display text-lg font-bold">{money(doc.total)}</p>
       </div>
+      {daysOverdue(doc) > 0 ? <OverdueNotice doc={doc} onChanged={onChanged} /> : null}
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {isPaid ? (
           <span className="border border-green-500/50 px-3 py-1.5 text-sm text-green-400">Paid</span>
@@ -79,6 +82,17 @@ export default function BillingRow({ doc, onAction, onChanged }) {
             Edit
           </Button>
         )}
+        {doc.type === "quote" ? (
+          doc.contract_id ? (
+            <Button asChild size="sm" variant="outline">
+              <Link to="/admin/contracts">View contract</Link>
+            </Button>
+          ) : (
+            <Button size="sm" variant="outline" onClick={() => onAction("contract", doc)}>
+              Create contract
+            </Button>
+          )
+        ) : null}
         {doc.type === "invoice" && !isPaid ? (
           <>
             <CopyPaymentLink id={doc.id} />

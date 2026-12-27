@@ -1,4 +1,6 @@
 import { base44 } from "@/api/base44Client";
+import { money } from "@/lib/billing";
+import { clientDetails } from "@/lib/clients";
 
 // Text in [brackets] is for the owner to fill in before sending.
 export const starterSections = [
@@ -36,6 +38,32 @@ export const starterSections = [
   },
 ];
 
+// A new contract filled in from a quote: same client, the quoted work as the services, the quoted price.
+export function contractFromQuote(quote) {
+  const work = quote.items
+    .map((item) => `- ${item.description}${item.quantity === 1 ? "" : ` (quantity ${item.quantity})`}`)
+    .join("\n");
+  const bodies = {
+    Services: [
+      `Parenti Digital will provide the following services, as described in quote ${quote.number}:\n${work}`,
+      quote.notes,
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
+    Payment: `The total price is ${money(quote.total)}. [Deposit amount] is due before work begins, and the balance is due when the work is complete.`,
+  };
+  return {
+    ...clientDetails(quote),
+    quote_id: quote.id,
+    quote_number: quote.number,
+    amount: quote.total,
+    sections: starterSections.map((section) => ({
+      ...section,
+      body: bodies[section.heading] ?? section.body,
+    })),
+  };
+}
+
 export const hasBlanks = (contract) =>
   contract.sections.some((section) => /\[[^\]]+\]/.test(`${section.heading} ${section.body}`));
 
@@ -52,6 +80,26 @@ async function nextContractNumber(issueDate) {
   );
   const last = page.items[0] ? Number(page.items[0].number.slice(prefix.length)) : 0;
   return `${prefix}${String(last + 1).padStart(4, "0")}`;
+}
+
+// A quote leads to one contract, and creating it accepts the quote.
+export async function saveContractFromQuote(data) {
+  const { items } = await base44.entities.Contract.filter({ quote_id: data.quote_id }, { limit: 1 });
+  const saved = await saveContract(items[0]?.id, data);
+  await base44.entities.BillingDocument.update(data.quote_id, {
+    status: "accepted",
+    contract_id: items[0]?.id ?? saved.id,
+  });
+}
+
+export async function deleteContract(contract) {
+  await base44.entities.Contract.delete(contract.id);
+  if (contract.quote_id) {
+    await base44.entities.BillingDocument.updateMany(
+      { id: contract.quote_id, contract_id: contract.id },
+      { $set: { contract_id: null } },
+    );
+  }
 }
 
 // Every save gets a new version, so a client can only sign the terms they were shown.

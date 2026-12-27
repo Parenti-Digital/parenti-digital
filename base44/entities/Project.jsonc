@@ -1,0 +1,138 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Name"
+    },
+    "client_id": {
+      "type": "string",
+      "title": "Client ID"
+    },
+    "client_name": {
+      "type": "string",
+      "title": "Client name"
+    },
+    "client_email": {
+      "type": "string",
+      "title": "Client email"
+    },
+    "organization": {
+      "type": "string",
+      "title": "Organization"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "planned",
+        "active",
+        "on_hold",
+        "completed",
+        "cancelled"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "purple",
+        "green",
+        "gray"
+      ],
+      "default": "active"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Start date"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Deadline"
+    },
+    "value": {
+      "type": "number",
+      "title": "Project price",
+      "default": 0
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    },
+    "tasks": {
+      "type": "array",
+      "title": "Tasks",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "string"
+          },
+          "done": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "title": "Files",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "file_uri": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "contract_id": {
+      "type": "string",
+      "title": "Contract ID"
+    },
+    "quote_id": {
+      "type": "string",
+      "title": "Quote ID"
+    }
+  },
+  "required": [
+    "name",
+    "client_name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

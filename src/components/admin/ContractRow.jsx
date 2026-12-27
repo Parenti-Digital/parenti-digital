@@ -1,11 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
+import ContractProjectButton from "@/components/admin/ContractProjectButton";
 import ConfirmDelete from "@/components/admin/ConfirmDelete";
 import { formatDate } from "@/lib/billing";
 import { downloadContract } from "@/lib/contract-pdf";
-import { formatSigned } from "@/lib/contracts";
+import { deleteContract, formatSigned } from "@/lib/contracts";
 
 const statuses = {
   draft: { label: "Draft", className: "border-border text-muted-foreground" },
@@ -15,7 +15,7 @@ const statuses = {
 
 export default function ContractRow({ contract, onAction, onChanged }) {
   const remove = useMutation({
-    mutationFn: () => base44.entities.Contract.delete(contract.id),
+    mutationFn: () => deleteContract(contract),
     onSuccess: onChanged,
     onError: () => toast.error("Could not delete this contract."),
   });
@@ -32,6 +32,7 @@ export default function ContractRow({ contract, onAction, onChanged }) {
           <p className="mt-1 text-sm text-muted-foreground">
             {contract.client_name}
             {contract.organization ? ` · ${contract.organization}` : ""} · {formatDate(contract.issue_date)}
+            {contract.quote_number ? ` · From ${contract.quote_number}` : ""}
           </p>
           {isSigned ? (
             <p className="mt-1 text-sm text-muted-foreground">
@@ -42,7 +43,9 @@ export default function ContractRow({ contract, onAction, onChanged }) {
         <span className={`border px-3 py-1.5 text-sm ${status.className}`}>{status.label}</span>
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        {isSigned ? null : (
+        {isSigned ? (
+          <ContractProjectButton contract={contract} onChanged={onChanged} />
+        ) : (
           <>
             <Button size="sm" className="font-bold" onClick={() => onAction("send", contract)}>
               {contract.status === "sent" ? "Email again" : "Email to sign"}

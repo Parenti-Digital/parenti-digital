@@ -1,100 +1,82 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import BillingForm from "@/components/admin/BillingForm";
-import BillingRow from "@/components/admin/BillingRow";
+import BillingList from "@/components/admin/BillingList";
 import ListState from "@/components/admin/ListState";
-import PaymentDialog from "@/components/admin/PaymentDialog";
-import SendDialog from "@/components/admin/SendDialog";
+import LoadMore from "@/components/admin/LoadMore";
+import PageTitle from "@/components/admin/PageTitle";
+import { useEntityPages } from "@/hooks/use-entity-pages";
+import { overdueQuery } from "@/lib/billing";
+
+const filters = {
+  all: { label: "All", query: () => ({}) },
+  quote: { label: "Quotes", query: () => ({ type: "quote" }) },
+  invoice: { label: "Invoices", query: () => ({ type: "invoice" }) },
+  overdue: { label: "Overdue", query: overdueQuery },
+};
 
 export const Route = createFileRoute("/_authed/admin/billing")({
+  validateSearch: (search) => (filters[search.show] ? { show: search.show } : {}),
   head: () => ({ meta: [{ title: "Quotes & Invoices — Parenti Digital" }] }),
   component: BillingPage,
 });
 
-const filters = [
-  { value: "all", label: "All" },
-  { value: "quote", label: "Quotes" },
-  { value: "invoice", label: "Invoices" },
-];
-const dialogs = { edit: BillingForm, send: SendDialog, pay: PaymentDialog };
-
 function BillingPage() {
   const queryClient = useQueryClient();
-  const [filter, setFilter] = useState("all");
-  const [dialog, setDialog] = useState(null);
-  const query = useInfiniteQuery({
-    queryKey: ["billing", filter],
-    initialPageParam: undefined,
-    queryFn: ({ pageParam }) =>
-      base44.entities.BillingDocument.filter(filter === "all" ? {} : { type: filter }, {
-        sort: "-created_date",
-        limit: 50,
-        ...(pageParam ? { cursor: pageParam } : {}),
-      }),
-    getNextPageParam: (page) => (page.has_more ? page.next_cursor : undefined),
-  });
-  const docs = query.data?.pages.flatMap((page) => page.items) ?? [];
-
-  const refresh = () => {
-    queryClient.invalidateQueries({ queryKey: ["billing"] });
-    queryClient.invalidateQueries({ queryKey: ["income"] });
-  };
-  const open = (kind, doc) => setDialog({ kind, doc });
-  const close = () => setDialog(null);
-  const saved = () => {
-    refresh();
-    close();
-  };
-  const ActiveDialog = dialog ? dialogs[dialog.kind] : null;
+  const navigate = Route.useNavigate();
+  const { show = "all" } = Route.useSearch();
+  const [newType, setNewType] = useState(null);
+  const { query, items } = useEntityPages(["billing", show], (page) =>
+    base44.entities.BillingDocument.filter(filters[show].query(), { sort: "-created_date", ...page }),
+  );
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-2xl font-extrabold tracking-[-0.02em]">
-          Quotes & invoices
-        </h1>
-        <div className="flex gap-3">
-          <Button className="font-bold" onClick={() => open("edit", { type: "quote" })}>
-            New quote
-          </Button>
-          <Button className="font-bold" onClick={() => open("edit", { type: "invoice" })}>
-            New invoice
-          </Button>
-        </div>
-      </div>
-      <div className="flex gap-2">
-        {filters.map(({ value, label }) => (
+      <PageTitle title="Quotes & invoices">
+        <Button className="font-bold" onClick={() => setNewType("quote")}>
+          New quote
+        </Button>
+        <Button className="font-bold" onClick={() => setNewType("invoice")}>
+          New invoice
+        </Button>
+      </PageTitle>
+      <div className="mb-6 flex flex-wrap gap-2">
+        {Object.entries(filters).map(([value, { label }]) => (
           <Button
             key={value}
             size="sm"
-            variant={filter === value ? "secondary" : "ghost"}
-            aria-pressed={filter === value}
-            onClick={() => setFilter(value)}
+            variant={show === value ? "secondary" : "ghost"}
+            aria-pressed={show === value}
+            onClick={() => navigate({ search: value === "all" ? {} : { show: value } })}
           >
             {label}
           </Button>
         ))}
       </div>
-      <ListState query={query} empty={docs.length === 0 ? "Quotes and invoices you create appear here." : null}>
-        <ul className="mt-6 grid gap-px border border-border bg-border">
-          {docs.map((doc) => (
-            <BillingRow key={doc.id} doc={doc} onAction={open} onChanged={refresh} />
-          ))}
-        </ul>
-        {query.hasNextPage ? (
-          <Button variant="outline" className="mt-6" disabled={query.isFetchingNextPage} onClick={() => query.fetchNextPage()}>
-            Load more
-          </Button>
-        ) : null}
+      <ListState
+        query={query}
+        empty={
+          items.length === 0
+            ? show === "overdue"
+              ? "No overdue invoices."
+              : "Quotes and invoices you create appear here."
+            : null
+        }
+      >
+        <BillingList docs={items} />
+        <LoadMore query={query} />
       </ListState>
-      {ActiveDialog ? (
-        <ActiveDialog
-          {...{ [dialog.kind === "pay" ? "invoice" : "doc"]: dialog.doc }}
-          onClose={close}
-          onSaved={saved}
+      {newType ? (
+        <BillingForm
+          doc={{ type: newType }}
+          onClose={() => setNewType(null)}
+          onSaved={() => {
+            queryClient.invalidateQueries();
+            setNewType(null);
+          }}
         />
       ) : null}
     </>

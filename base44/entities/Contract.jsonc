@@ -10,6 +10,10 @@
       "type": "string",
       "title": "Title"
     },
+    "client_id": {
+      "type": "string",
+      "title": "Client ID"
+    },
     "client_name": {
       "type": "string",
       "title": "Client name"
@@ -21,6 +25,22 @@
     "organization": {
       "type": "string",
       "title": "Organization"
+    },
+    "quote_id": {
+      "type": "string",
+      "title": "Quote ID"
+    },
+    "quote_number": {
+      "type": "string",
+      "title": "Quote number"
+    },
+    "amount": {
+      "type": "number",
+      "title": "Quoted price"
+    },
+    "project_id": {
+      "type": "string",
+      "title": "Project ID"
     },
     "issue_date": {
       "type": "string",

@@ -1,0 +1,92 @@
+{
+  "name": "Expense",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "title": "Date paid"
+    },
+    "vendor": {
+      "type": "string",
+      "title": "Paid to"
+    },
+    "category": {
+      "type": "string",
+      "title": "Category",
+      "enum": [
+        "Equipment",
+        "Software & subscriptions",
+        "Contractors",
+        "Advertising",
+        "Travel",
+        "Vehicle",
+        "Meals",
+        "Office supplies",
+        "Insurance",
+        "Professional services",
+        "Fees",
+        "Other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "pink",
+        "green",
+        "blue",
+        "yellow",
+        "gray",
+        "purple",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "Other"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "amount": {
+      "type": "number",
+      "title": "Amount"
+    },
+    "receipt_uri": {
+      "type": "string",
+      "title": "Receipt file"
+    },
+    "receipt_name": {
+      "type": "string",
+      "title": "Receipt name"
+    }
+  },
+  "required": [
+    "date",
+    "vendor",
+    "category",
+    "amount"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

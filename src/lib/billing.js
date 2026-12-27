@@ -17,12 +17,29 @@ export const formatDate = (date) =>
       })
     : "";
 
-// en-CA formats as YYYY-MM-DD.
-export const today = () => new Date().toLocaleDateString("en-CA");
+// en-CA formats as YYYY-MM-DD. The business day is Chicago's, in the browser and on the server.
+export const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
 
-export async function nextNumber(type, issueDate) {
+export const addDays = (date, days) =>
+  new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+
+export const overdueQuery = () => ({ type: "invoice", status: "sent", due_date: { $lt: today() } });
+
+export const daysOverdue = (doc) =>
+  doc.type === "invoice" && doc.status === "sent" && doc.due_date
+    ? Math.max(0, Math.round((Date.parse(today()) - Date.parse(doc.due_date)) / 86_400_000))
+    : 0;
+
+export const cleanItems = (items) =>
+  items.map((item) => ({
+    description: item.description,
+    quantity: Number(item.quantity),
+    unit_price: Number(item.unit_price),
+  }));
+
+export async function nextNumber(type, issueDate, client = base44) {
   const prefix = `${type === "quote" ? "Q" : "INV"}-${issueDate.slice(0, 4)}-`;
-  const page = await base44.entities.BillingDocument.filter(
+  const page = await client.entities.BillingDocument.filter(
     { type, number: { $regex: `^${prefix}` } },
     { sort: "-number", limit: 1 },
   );
