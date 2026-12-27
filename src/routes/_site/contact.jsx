@@ -41,7 +41,7 @@ function ContactPage() {
                 <li>
                   <p className="text-[15px] font-medium text-foreground">{BRAND.owner}</p>
                   <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-muted-foreground">
-                    Owner & operator
+                    CEO & Owner
                   </p>
                 </li>
                 <li>
