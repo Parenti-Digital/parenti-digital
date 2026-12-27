@@ -1,0 +1,130 @@
+{
+  "name": "BillingDocument",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "title": "Type",
+      "enum": [
+        "quote",
+        "invoice"
+      ],
+      "enumColors": [
+        "purple",
+        "blue"
+      ]
+    },
+    "number": {
+      "type": "string",
+      "title": "Number"
+    },
+    "client_name": {
+      "type": "string",
+      "title": "Client name"
+    },
+    "client_email": {
+      "type": "string",
+      "title": "Client email"
+    },
+    "organization": {
+      "type": "string",
+      "title": "Organization"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Issue date"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Due or valid until"
+    },
+    "items": {
+      "type": "array",
+      "title": "Line items",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total": {
+      "type": "number",
+      "title": "Total"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "draft",
+        "sent",
+        "accepted",
+        "declined",
+        "paid"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red",
+        "green"
+      ],
+      "default": "draft"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Last emailed"
+    },
+    "paid_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Paid date"
+    }
+  },
+  "required": [
+    "type",
+    "number",
+    "client_name",
+    "client_email",
+    "issue_date",
+    "items",
+    "total"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "IncomeEntry",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "title": "Date received"
+    },
+    "client": {
+      "type": "string",
+      "title": "Client"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "method": {
+      "type": "string",
+      "title": "Payment method"
+    },
+    "amount": {
+      "type": "number",
+      "title": "Amount"
+    },
+    "invoice_id": {
+      "type": "string",
+      "title": "Invoice ID"
+    },
+    "invoice_number": {
+      "type": "string",
+      "title": "Invoice number"
+    }
+  },
+  "required": [
+    "date",
+    "client",
+    "amount"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
