@@ -47,5 +47,9 @@ export async function markInvoicePaid(invoice, { date, method }) {
 
 export async function markInvoiceUnpaid(invoice) {
   await base44.entities.IncomeEntry.deleteMany({ invoice_id: invoice.id });
-  await base44.entities.BillingDocument.update(invoice.id, { status: "sent", paid_date: null });
+  await base44.entities.BillingDocument.update(invoice.id, {
+    status: "sent",
+    paid_date: null,
+    paid_checkout_id: null,
+  });
 }

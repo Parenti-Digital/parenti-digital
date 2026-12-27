@@ -94,6 +94,14 @@
       "type": "string",
       "format": "date",
       "title": "Paid date"
+    },
+    "pay_token": {
+      "type": "string",
+      "title": "Payment link token"
+    },
+    "paid_checkout_id": {
+      "type": "string",
+      "title": "Paid online checkout ID"
     }
   },
   "required": [

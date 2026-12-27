@@ -1,0 +1,57 @@
+<mjml>
+  <mj-head>
+    <mj-title>Payment received for invoice {{number}}</mj-title>
+    <mj-preview>Parenti Digital received your payment of {{total}}.</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Inter, Helvetica, Arial, sans-serif" />
+      <mj-section background-color="#070708" padding="0 36px" />
+      <mj-column padding="0" />
+      <mj-text color="#f5f5f5" font-size="15px" line-height="1.6" padding="0" />
+      <mj-class name="h" font-family="'Inter Tight', Arial, sans-serif" font-weight="800" />
+      <mj-class name="value" align="right" font-family="'Courier New', Courier, monospace" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#070708" width="600px">
+    <mj-section background-color="#ff1a1a" padding="24px 36px">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6b024dc75191b06f08c1b92c/b47251466_logo.png" alt="Parenti Digital" width="40px" align="center" padding="0 0 12px" />
+        <mj-text align="center" font-size="12px" letter-spacing="4px" font-weight="700" text-transform="uppercase" color="#0a0a0a">Parenti Digital</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="40px 36px 24px">
+      <mj-column>
+        <mj-text mj-class="h" font-size="30px" line-height="1.2" padding="0 0 10px">Thank you, {{client_name}}.</mj-text>
+        <mj-text color="#ff1a1a">We received your payment. Keep this email as your receipt.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="0 36px">
+      <mj-group background-color="#1b0909">
+        <mj-column padding="14px 20px"><mj-text>Invoice</mj-text></mj-column>
+        <mj-column padding="14px 20px"><mj-text mj-class="value">{{number}}</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section padding="0 36px">
+      <mj-group background-color="#1b0909">
+        <mj-column padding="14px 20px"><mj-text>For</mj-text></mj-column>
+        <mj-column padding="14px 20px"><mj-text align="right">{{description}}</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section padding="0 36px">
+      <mj-group background-color="#1b0909">
+        <mj-column padding="14px 20px"><mj-text>Date</mj-text></mj-column>
+        <mj-column padding="14px 20px"><mj-text mj-class="value">{{paid_date}}</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section padding="0 36px 40px">
+      <mj-group background-color="#1b0909">
+        <mj-column border-top="1px solid #470c0d" padding="14px 20px"><mj-text font-weight="700">Amount paid</mj-text></mj-column>
+        <mj-column border-top="1px solid #470c0d" padding="14px 20px"><mj-text mj-class="value" font-size="20px" font-weight="700">{{total}}</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#ff1a1a" padding="24px 36px">
+      <mj-column>
+        <mj-text align="center" font-size="12px" color="#0a0a0a">Parenti Digital. Questions? Write to {{contact_email}}.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

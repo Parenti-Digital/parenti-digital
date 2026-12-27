@@ -5,6 +5,7 @@ import { base44 } from "@/api/base44Client";
 const tabs = [
   { to: "/admin", label: "Requests", exact: true },
   { to: "/admin/billing", label: "Quotes & invoices" },
+  { to: "/admin/payments", label: "Payments" },
   { to: "/admin/income", label: "Income" },
   { to: "/admin/users", label: "Users" },
 ];

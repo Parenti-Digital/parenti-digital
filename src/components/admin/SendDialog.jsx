@@ -34,7 +34,8 @@ export default function SendDialog({ doc, onClose, onSaved }) {
         <DialogHeader>
           <DialogTitle>Email {doc.number}?</DialogTitle>
           <DialogDescription>
-            {doc.client_email} will get a branded email for {money(doc.total)} with the PDF attached.
+            {doc.client_email} will get a branded email for {money(doc.total)} with the PDF attached
+            {doc.type === "invoice" && doc.status !== "paid" ? " and a link to pay online" : ""}.
           </DialogDescription>
         </DialogHeader>
         {send.isError ? (

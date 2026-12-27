@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import ConfirmDelete from "@/components/admin/ConfirmDelete";
+import CopyPaymentLink from "@/components/admin/CopyPaymentLink";
 import { formatDate, markInvoiceUnpaid, money } from "@/lib/billing";
 import { buildBillingPdf } from "@/lib/billing-pdf";
 
@@ -33,7 +34,7 @@ export default function BillingRow({ doc, onAction, onChanged }) {
           <p className="mt-1 text-sm text-muted-foreground">
             Issued {formatDate(doc.issue_date)}
             {doc.due_date ? ` · ${dueLabel} ${formatDate(doc.due_date)}` : ""}
-            {isPaid ? ` · Paid ${formatDate(doc.paid_date)}` : ""}
+            {isPaid ? ` · Paid ${doc.paid_checkout_id ? "online " : ""}${formatDate(doc.paid_date)}` : ""}
           </p>
         </div>
         <p className="font-display text-lg font-bold">{money(doc.total)}</p>
@@ -79,9 +80,12 @@ export default function BillingRow({ doc, onAction, onChanged }) {
           </Button>
         )}
         {doc.type === "invoice" && !isPaid ? (
-          <Button size="sm" variant="outline" onClick={() => onAction("pay", doc)}>
-            Mark paid
-          </Button>
+          <>
+            <CopyPaymentLink id={doc.id} />
+            <Button size="sm" variant="outline" onClick={() => onAction("pay", doc)}>
+              Mark paid
+            </Button>
+          </>
         ) : null}
         <div className="ml-auto">
           <ConfirmDelete

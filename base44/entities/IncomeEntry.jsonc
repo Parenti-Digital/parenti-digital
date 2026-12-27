@@ -30,6 +30,10 @@
     "invoice_number": {
       "type": "string",
       "title": "Invoice number"
+    },
+    "checkout_id": {
+      "type": "string",
+      "title": "Online checkout ID"
     }
   },
   "required": [

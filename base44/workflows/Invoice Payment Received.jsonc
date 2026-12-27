@@ -1,0 +1,39 @@
+{
+  "description": "Marks an invoice paid, records the income and sends a receipt when a client pays online.",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "invoice_payment_received",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "record_payment": {
+          "call": "invoke_server_route",
+          "with": {
+            "path": "/api/settle-invoice-payments",
+            "body": {
+              "checkout_id": "${ .trigger.checkout_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Record payment",
+            "description": "Updates invoice and income"
+          }
+        }
+      }
+    ]
+  },
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "app_payment",
+      "events": [
+        "payment_succeeded"
+      ]
+    }
+  },
+  "name": "Invoice Payment Received"
+}
