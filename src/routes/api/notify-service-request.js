@@ -13,7 +13,7 @@ export const Route = createFileRoute("/api/notify-service-request")({
         const { name, email, phone, organization, service, message } = body ?? {};
 
         await context.getBase44().asServiceRole.integrations.Core.SendEmail({
-          to: "MSParentiJr@gmail.com",
+          to: "inquire@parentidigital.com",
           template_name: "NewServiceRequest",
           category: "transactional",
           variables: {

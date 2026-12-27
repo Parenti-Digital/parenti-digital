@@ -3,8 +3,8 @@ export const BRAND = {
   shortName: "Parenti",
   descriptor: "Digital · AV · Live",
   owner: "Michael Parenti",
-  email: "MSParentiJr@gmail.com",
-  emailHref: "mailto:MSParentiJr@gmail.com",
+  email: "inquire@parentidigital.com",
+  emailHref: "mailto:inquire@parentidigital.com",
   phone: "(630) 352-8910",
   phoneHref: "tel:+16303528910",
 };
