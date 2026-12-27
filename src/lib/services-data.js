@@ -130,7 +130,7 @@ export const serviceGroups = [
         unit: "",
         quote: true,
         description:
-          "Weekly service or one-off event production, on-site or remote, with a trained operator running the broadcast.",
+          "Weekly service or one-off event production, with a trained operator running the broadcast.",
       },
       {
         name: "Platform & Channel Setup",
@@ -241,7 +241,7 @@ export const serviceGroups = [
           "Written checklists, role assignments, and a signal-flow diagram for your room, so new team members can be trained consistently.",
       },
     ],
-    note: "Sessions run on-site or remotely, for individuals or full teams, and are quoted per session or as a training series.",
+    note: "Sessions are available for individuals or full teams, and are quoted per session or as a training series.",
   },
   {
     id: "consulting",

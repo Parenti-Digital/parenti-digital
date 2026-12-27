@@ -14,11 +14,11 @@ export default function SiteFooter() {
                 <span className="h-1.5 w-1.5 bg-primary" />
               </span>
               <span className="flex flex-col leading-none">
-                <span className="font-display text-[15px] font-extrabold uppercase tracking-[0.22em]">
-                  Parenti
+                <span className="font-display text-[15px] font-extrabold uppercase tracking-[0.16em] text-foreground">
+                  Parenti Digital
                 </span>
                 <span className="mt-1 font-mono text-[12px] uppercase tracking-[0.3em] text-muted-foreground">
-                  Media · AV · Live
+                  Websites · AV · Live
                 </span>
               </span>
             </Link>
