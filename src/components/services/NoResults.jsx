@@ -1,16 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Mail, Phone } from "lucide-react";
-import { BRAND } from "@/lib/services-data";
-
-const secondaryClass =
-  "inline-flex min-h-[48px] items-center justify-center gap-2 border border-border px-5 font-mono text-[13px] uppercase tracking-[0.18em] text-foreground transition-colors hover:border-primary/60 hover:text-primary";
+import { ArrowRight } from "lucide-react";
 
 export default function NoResults({ query, onClear }) {
   return (
     <section className="my-16 border border-border bg-card/40 px-6 py-12 text-center sm:px-10">
       <p className="mono-label break-words">No results for “{query}”</p>
       <h2 className="mt-4 font-display text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">
-        Don’t see what you need? Ask me.
+        Don’t see what you need? Make a special request.
       </h2>
       <p className="mx-auto mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
         It may still be something I can help with. Tell me what you are trying to do and I will
@@ -24,14 +20,6 @@ export default function NoResults({ query, onClear }) {
           Contact me
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-        <a href={BRAND.phoneHref} className={secondaryClass}>
-          <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-          {BRAND.phone}
-        </a>
-        <a href={BRAND.emailHref} className={secondaryClass}>
-          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-          Email
-        </a>
       </div>
       <button
         type="button"
