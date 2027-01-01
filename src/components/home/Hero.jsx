@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
+import HeroWordmark from "@/components/home/HeroWordmark";
 
 const facts = [
   "Fixed-price websites from $1,000",
@@ -29,32 +30,7 @@ export default function Hero() {
 
           <h1 className="mt-8">
             <span className="sr-only">Parenti Digital</span>
-            <svg
-              viewBox="0 0 600 254"
-              aria-hidden="true"
-              className="block w-full max-w-2xl select-none overflow-visible font-display font-black"
-            >
-              <text
-                x="0"
-                y="112"
-                fontSize="150"
-                textLength="600"
-                lengthAdjust="spacingAndGlyphs"
-                className="fill-foreground"
-              >
-                PARENTI
-              </text>
-              <text
-                x="0"
-                y="250"
-                fontSize="164"
-                textLength="600"
-                lengthAdjust="spacingAndGlyphs"
-                className="fill-primary"
-              >
-                DIGITAL
-              </text>
-            </svg>
+            <HeroWordmark />
           </h1>
 
           <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
