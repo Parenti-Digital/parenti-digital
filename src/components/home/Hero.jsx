@@ -27,10 +27,34 @@ export default function Hero() {
             <span className="text-muted-foreground">Signal acquired · Media · AV · Live</span>
           </div>
 
-          <h1 className="mt-7 font-display text-[2.6rem] font-extrabold leading-[0.95] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.1rem]">
-            Parenti
-            <br />
-            <span className="text-primary">Digital</span>
+          <h1 className="mt-8">
+            <span className="sr-only">Parenti Digital</span>
+            <svg
+              viewBox="0 0 600 254"
+              aria-hidden="true"
+              className="block w-full max-w-2xl select-none overflow-visible font-display font-black"
+            >
+              <text
+                x="0"
+                y="112"
+                fontSize="150"
+                textLength="600"
+                lengthAdjust="spacingAndGlyphs"
+                className="fill-foreground"
+              >
+                PARENTI
+              </text>
+              <text
+                x="0"
+                y="250"
+                fontSize="164"
+                textLength="600"
+                lengthAdjust="spacingAndGlyphs"
+                className="fill-primary"
+              >
+                DIGITAL
+              </text>
+            </svg>
           </h1>
 
           <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
