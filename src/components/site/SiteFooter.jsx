@@ -2,7 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { BRAND, serviceGroups } from "@/lib/services-data";
 
 export default function SiteFooter() {
-  const year = new Date().getFullYear();
+  const year = new Date().toLocaleDateString("en-US", {
+    timeZone: "America/Chicago",
+    year: "numeric",
+  });
 
   return (
     <footer className="relative overflow-hidden border-t border-border bg-background">
