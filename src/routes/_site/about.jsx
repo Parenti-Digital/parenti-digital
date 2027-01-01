@@ -10,9 +10,9 @@ import { BRAND, serviceGroups } from "@/lib/services-data";
 export const Route = createFileRoute("/_site/about")({
   head: () =>
     pageHead({
-      title: "About Michael Parenti, Audio & Web Engineer | Parenti Digital",
+      title: "Michael Parenti, Audio & Web Engineer | Parenti Digital",
       description:
-        "Meet Michael Parenti, the audio, systems, and software engineer behind Parenti Digital, building websites, livestreams, and sound systems that work every week.",
+        "Michael Parenti is the audio, systems, and software engineer who owns Parenti Digital, a media company building websites, livestreams, and sound systems.",
       path: "/about",
       schema: [
         pageSchema("AboutPage", "About Parenti Digital", "/about"),

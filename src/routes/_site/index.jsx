@@ -8,9 +8,9 @@ import { pageHead, websiteSchema } from "@/lib/seo";
 export const Route = createFileRoute("/_site/")({
   head: () =>
     pageHead({
-      title: "Web Design, Livestreaming & Audio Services | Parenti Digital",
+      title: "Parenti Digital | Media Company, Web & Digital Solutions",
       description:
-        "Custom websites from $1,000, livestream and broadcast systems, audio engineering, sound system tuning, and training for churches, nonprofits, and businesses.",
+        "Parenti Digital is Michael Parenti's media company: digital solutions, web design, livestreaming, and audio for churches, nonprofits, and businesses.",
       path: "/",
       schema: [websiteSchema],
     }),

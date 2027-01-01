@@ -43,11 +43,19 @@ const organization = {
   ...ORGANIZATION,
   name: BRAND.name,
   legalName: "Parenti Digital LLC",
+  description:
+    "Media company owned by Michael Parenti, providing digital solutions, web design, livestream and broadcast systems, audio engineering, and training.",
+  knowsAbout: serviceGroups.map((group) => group.title),
   url: `${SITE_URL}/`,
   logo: LOGO,
   email: BRAND.email,
   telephone: "+1-630-352-8910",
-  founder: { "@id": `${SITE_URL}/about#michael-parenti` },
+  founder: {
+    "@type": "Person",
+    "@id": `${SITE_URL}/about#michael-parenti`,
+    name: BRAND.owner,
+    url: `${SITE_URL}/about`,
+  },
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
@@ -71,6 +79,14 @@ export const ownerSchema = {
   "@id": `${SITE_URL}/about#michael-parenti`,
   name: BRAND.owner,
   jobTitle: "CEO & Owner",
+  url: `${SITE_URL}/about`,
+  image:
+    "https://media.base44.com/images/public/6b024dc75191b06f08c1b92c/0e0f403e78433d43db2bdb705764d5c5_michael-parenti.png",
+  description: "Audio, systems, and software engineer, and owner of the media company Parenti Digital.",
+  // Shares a name with the late political scientist, so say plainly who this is.
+  disambiguatingDescription:
+    "Audio and web engineer who owns Parenti Digital, not the political scientist and author Michael Parenti (1933-2026).",
+  knowsAbout: ["Audio engineering", "Livestreaming", "Audiovisual integration", "Web development"],
   worksFor: ORGANIZATION,
   sameAs: ["https://www.linkedin.com/in/msparenti"],
 };

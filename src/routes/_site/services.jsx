@@ -8,9 +8,9 @@ import { serviceGroups } from "@/lib/services-data";
 export const Route = createFileRoute("/_site/services")({
   head: () =>
     pageHead({
-      title: "Services & Pricing: Web, Livestream, Audio | Parenti Digital",
+      title: "Digital Solutions & Media Services | Parenti Digital",
       description:
-        "Fixed-price websites, domains, email, and maintenance, plus quoted livestream systems, sound system design and tuning, team training, and video production.",
+        "Digital solutions and media services with clear pricing: websites, domains, email, and maintenance, plus livestream systems, audio, training, and video.",
       path: "/services",
       schema: [breadcrumbSchema("Services", "/services"), ...servicesSchema],
     }),
