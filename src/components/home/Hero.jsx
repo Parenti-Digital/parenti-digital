@@ -28,11 +28,9 @@ export default function Hero() {
           </div>
 
           <h1 className="mt-7 font-display text-[2.6rem] font-extrabold leading-[0.95] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.1rem]">
-            Web, audio, and AV solutions
+            Media problems,
             <br />
-            that solve your everyday
-            <br />
-            <span className="text-primary">media challenges.</span>
+            <span className="text-primary">solved.</span>
           </h1>
 
           <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
