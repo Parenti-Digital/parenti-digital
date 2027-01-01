@@ -1,20 +1,18 @@
-import { Image } from "@/components/ui/image";
-
+// A plain <img> with pre-sized files, so the server's HTML already points at the
+// right one and the browser fetches it first.
 // The artwork sits on pure black; the blend mode drops that black out against the page.
 export default function HeroWordmark() {
   return (
-    <div
-      aria-hidden="true"
-      className="relative aspect-[1336/586] w-full max-w-2xl select-none mix-blend-screen"
-    >
-      <Image
-        src="https://base44.app/api/apps/6b024dc75191b06f08c1b92c/files/mp/public/6b024dc75191b06f08c1b92c/947a8cb3a4521b78e8a1eebef72012aa_parenti-digital-wordmark.png"
-        alt=""
-        className="absolute inset-0 h-full w-full object-contain"
-        fittingType="fit"
-        loading="eager"
-        fetchPriority="high"
-      />
-    </div>
+    <img
+      src="/wordmark-1336.webp"
+      srcSet="/wordmark-760.webp 760w, /wordmark-1336.webp 1336w"
+      sizes="(min-width: 712px) 672px, calc(100vw - 40px)"
+      width={1336}
+      height={586}
+      alt=""
+      loading="eager"
+      fetchPriority="high"
+      className="h-auto w-full max-w-2xl select-none mix-blend-screen"
+    />
   );
 }
