@@ -26,13 +26,13 @@ function ServicesPage() {
         title="Everything that carries your message."
         description="Nine service lines that cover the whole chain: the site people find, the email that reaches them, the room they sit in, the stream they watch from home, and the team that keeps it running."
       >
-        <div className="mt-10 flex flex-wrap gap-2">
+        <div className="mt-10 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {serviceGroups.map((group) => (
             <Link
               key={group.id}
               to="/services"
               hash={group.id}
-              className="inline-flex min-h-[38px] items-center border border-border px-3 font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:border-primary/60 hover:text-primary"
+              className="flex min-h-[44px] items-center border border-border px-3 py-2 font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:border-primary/60 hover:text-primary"
             >
               {group.number} · {group.title}
             </Link>

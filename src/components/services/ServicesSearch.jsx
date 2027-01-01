@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
+import NoResults from "@/components/services/NoResults";
 import ServiceSection from "@/components/services/ServiceSection";
 
 const normalize = (value) => (value || "").toString().toLowerCase();
@@ -68,21 +69,7 @@ export default function ServicesSearch({ groups }) {
         {results.length ? (
           results.map((group) => <ServiceSection key={group.id} group={group} />)
         ) : (
-          <div className="py-20 text-center">
-            <p className="font-display text-2xl font-extrabold tracking-[-0.02em]">
-              Nothing matches “{query.trim()}”.
-            </p>
-            <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-              Try a shorter term, or tell me what you need and I will point you to the right line.
-            </p>
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              className="mt-7 inline-flex min-h-[44px] items-center border border-border px-4 font-mono text-[12px] uppercase tracking-[0.22em] text-foreground transition-colors hover:border-primary/60 hover:text-primary"
-            >
-              Clear search
-            </button>
-          </div>
+          <NoResults query={query.trim()} onClear={() => setQuery("")} />
         )}
       </div>
     </>
