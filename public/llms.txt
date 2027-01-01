@@ -1,6 +1,6 @@
 # Parenti Digital
 
-> Media company owned by Michael Parenti, an audio and web engineer (not the political scientist of the same name), providing digital solutions: websites, livestream and broadcast systems, audio engineering, training, and consulting for churches, nonprofits, businesses, and event teams.
+> Media company founded by Michael Parenti, an audio and web engineer (not the political scientist of the same name), providing digital solutions: websites, livestream and broadcast systems, audio engineering, training, and consulting for churches, nonprofits, businesses, and event teams.
 
 Websites, domains, email setup, and website maintenance have published fixed prices. Streaming, audio, training, consulting, and production work is quoted.
 
@@ -8,7 +8,7 @@ Websites, domains, email setup, and website maintenance have published fixed pri
 
 - [Home](https://parentidigital.com/): Overview of services
 - [Services and pricing](https://parentidigital.com/services): Full service catalog with published prices
-- [About](https://parentidigital.com/about): The company and its owner, Michael Parenti
+- [About](https://parentidigital.com/about): The company and its founder, Michael Parenti
 - [Contact](https://parentidigital.com/contact): Request a quote
 
 ## Contact

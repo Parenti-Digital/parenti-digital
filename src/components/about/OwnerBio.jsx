@@ -8,7 +8,7 @@ export default function OwnerBio() {
       <div className="relative aspect-square overflow-hidden border border-border">
         <Image
           src="https://media.base44.com/images/public/6b024dc75191b06f08c1b92c/0e0f403e78433d43db2bdb705764d5c5_michael-parenti.png"
-          alt="Portrait of Michael Parenti, owner and CEO of Parenti Digital"
+          alt="Portrait of Michael Parenti, founder and CEO of Parenti Digital"
           className="absolute inset-0 h-full w-full object-cover"
           fittingType="fill" />
         
@@ -16,7 +16,7 @@ export default function OwnerBio() {
 
       <div>
         <p className="font-mono text-[12px] uppercase tracking-[0.3em] text-primary">
-          Owner &amp; CEO
+          Founder &amp; CEO
         </p>
         <h2 className="mt-4 font-display text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
           {BRAND.owner}

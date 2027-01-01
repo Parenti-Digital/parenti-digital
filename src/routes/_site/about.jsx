@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_site/about")({
     pageHead({
       title: "Michael Parenti, Audio & Web Engineer | Parenti Digital",
       description:
-        "Michael Parenti is the audio, systems, and software engineer who owns Parenti Digital, a media company building websites, livestreams, and sound systems.",
+        "Michael Parenti is the audio, systems, and software engineer who founded Parenti Digital, a media company building websites, livestreams, and sound systems.",
       path: "/about",
       schema: [
         pageSchema("AboutPage", "About Parenti Digital", "/about"),
